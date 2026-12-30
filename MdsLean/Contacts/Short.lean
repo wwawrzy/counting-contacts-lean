@@ -3,6 +3,7 @@ Copyright (c) 2026 Wojciech Wawrzyniak. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wojciech Wawrzyniak
 -/
+import MdsLean.Contacts.ApexExample
 import MdsLean.Contacts.CaseFigure
 import MdsLean.Contacts.CoefficientGrowth
 import MdsLean.Contacts.ColoringLink
@@ -29,8 +30,7 @@ import MdsLean.Contacts.WheelFigures
 /-!
 # Counting Contacts in Connected Partitions of Graphs
 
-The results of the manuscript in the order in which they appear. The proofs are in the imported
-files, and the names of the theorems contain the numbers of the manuscript.
+The results follow the order and numbering of the manuscript.
 
 A connected partition of G is a map `f : V → C` with `Parts G f`. It sends each vertex to its part.
 The number k_x is `k G f x`. Its sum k_G(X) is `kSet G f X`, and `nbr G x` is the set of
@@ -796,6 +796,15 @@ theorem six_minor_coefficient :
     RealLinear (fun _ _ G => G.IsKMinorFree 6) 3 ∧
       ∀ s < 3, ¬ RealLinear (fun _ _ G => G.IsKMinorFree 6) s :=
   (corollary_4_4_constants (minorClosed_complete 6) 3).mp (corollary_4_4_minor 3)
+
+/-- Lower bound beside the second question. For m ≥ q ≥ 4, append a universal vertex
+in its own part to the example from Theorem 1.2 for m − 1 vertices and q − 1 parts.
+The question of the exact maximum is left open. -/
+theorem six_minor_example {m q : ℕ} (hm : q ≤ m) (hq : 4 ≤ q) :
+    ∃ (V C : Type) (_ : Fintype V) (_ : Fintype C) (G : SimpleGraph V) (f : V → C)
+      (X : Finset V), G.IsKMinorFree 6 ∧ Parts G f ∧ Fintype.card C = q ∧ X.card = m ∧
+        kSet G f X = 3 * m + 5 * q - 20 :=
+  ApexExample.example_sum hm hq
 
 end OneGraph
 

@@ -64,6 +64,12 @@ Theorem 1.3 uses the explicit sufficient bound `q ≥ max 88 (2 * r + 8)`.
 Theorem 1.5 assumes bounded treewidth. The conjecture without this assumption
 and the two open questions are outside the scope of these proofs.
 
+For graphs with no K₆ minor, [`six_minor_example`](MdsLean/Contacts/Short.lean#L803)
+proves a lower bound of 3m + 5q − 20 for m ≥ q ≥ 4. In
+[`example_sum`](MdsLean/Contacts/ApexExample.lean#L140), a new vertex forms a singleton part and
+is adjacent to every vertex of the planar example from Theorem 1.2.
+The exact maximum remains open.
+
 The [contact modules](MdsLean/Contacts) contain the proofs and their examples.
 The [graph library](MdsLean/SimpleGraph) supplies the required results about
 minors, connectivity, planarity and treewidth.

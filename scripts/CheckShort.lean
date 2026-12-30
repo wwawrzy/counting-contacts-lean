@@ -75,6 +75,7 @@ open SimpleGraph.Contacts
 #check @Short.constant_lower
 #check @Short.constant_growth
 #check @Short.six_minor_coefficient
+#check @Short.six_minor_example
 
 #print axioms Short.definition_1_1
 #print axioms Short.figure_1a
@@ -147,3 +148,4 @@ open SimpleGraph.Contacts
 #print axioms Short.constant_lower
 #print axioms Short.constant_growth
 #print axioms Short.six_minor_coefficient
+#print axioms Short.six_minor_example
