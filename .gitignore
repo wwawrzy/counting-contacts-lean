@@ -1,0 +1,16 @@
+# Only proof sources, build metadata and the two verification scripts are tracked.
+*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/lean-toolchain
+!/lakefile.toml
+!/lake-manifest.json
+!/MdsLean.lean
+!/MdsLean/
+!/MdsLean/**/
+!/MdsLean/**/*.lean
+!/scripts/
+!/scripts/CheckShort.lean
+!/scripts/AuditContacts.lean
